@@ -117,3 +117,10 @@ la web de GitHub: procesarlas y hacer `git rm` del original en el mismo push.
 - v1.6.0 barra "Sígueme" SOLO móvil (≤760px, descartable con localStorage
   `cnp_follow`, aparece tras scroll): YouTube @LitusPiano + TikTok
   @litus_piano (https://www.tiktok.com/@litus_piano). TikTok también en footer.
+- v1.7.0 HERO ANIMADO: `assets/video/hero-litus.mp4` (Litus saludando al público,
+  generado con Google Veo 3.1 imagen→vídeo desde artist-portrait, procesado a
+  boomerang 16s sin audio = bucle sin salto). `<video>` autoplay/muted/loop/
+  playsinline bajo el velo; póster `assets/img/hero-litus.jpg`; respeta
+  prefers-reduced-motion (fallback a la foto fija, que también es .hero-bg).
+  El .mp4 original de Veo estaba en uploads (efímero); regenerable en Flow
+  (flow.google) con la suscripción Google AI Pro del usuario.
