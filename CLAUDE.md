@@ -87,6 +87,30 @@ la web de GitHub: procesarlas y hacer `git rm` del original en el mismo push.
   Eligió opción A (no exponer teléfono).
 - Ideas ofrecidas no hechas: testimonios, SEO/tarjeta OG al compartir,
   Google Analytics, más audio.
+- **Bandera de Max Richter** en el cartel A3: puesta 🇬🇧 (compositor británico,
+  nacido en Alemania); pendiente confirmación del usuario por si la prefiere 🇩🇪.
+
+## 📄 Cartel A3 B75 (fuera del repo, en scratchpad — efímero)
+Actuación de Litus en el campus deportivo **B75**: **Vie 24 + Sáb 25 julio,
+19:15–20:00** ("Day 2" y "Day 3" en su calendario de semanas de 5 días). Sin
+cobrar (contribución voluntaria), sin velas ni oscuridad. Ya envió email a
+Thomas (encargado) y lo aceptaron. Hice un **póster A3 imprimible** (PDF vía
+HTML+Playwright `page.pdf` A3): fondo oscuro cálido con **foto de piano de cola
+real** (Pexels id 18238120, uso libre) arriba, título "Live Piano", fechas
+centrales, **repertorio 1 columna** con banderas SVG de **igual tamaño**
+(caja fija; México lleva escudo para no confundir con Italia), Clayderman en
+una fila flexible, QR a la web, marca "Litus Piano · Barcelona · Spain".
+Fuentes Fraunces+Hanken embebidas en base64. **No está en el repo** (era
+entrega puntual); si lo pide otra vez, regenerar. Repertorio (16 piezas) y
+autores completos con bandera están en el historial de la conversación.
+
+## 🎬 Google AI Pro / Veo (contexto audiovisual)
+El usuario tiene **1 mes gratis de Google AI Pro (5TB)**. Genera vídeos con
+**Veo 3.1 en Flow** (flow.google): bonus de 50 créditos/día hasta 31-ago;
+Fast ~20 cr, Quality ~100 cr. Así se hicieron los clips del hero (dron cenital
++ saludo). Ofrecido y NO hecho aún: **reels verticales 9:16 para TikTok/YouTube**
+y tarjeta OG con Nano Banana. Consejo dado: el audio de la web debe ser SU piano
+real, no música IA. Yo integro los .mp4 que él genere (bucle/póster/encuadre).
 
 ## Desarrollo / verificación
 
