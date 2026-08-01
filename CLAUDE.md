@@ -118,11 +118,16 @@ la web de GitHub: procesarlas y hacer `git rm` del original en el mismo push.
   `cnp_follow`, aparece tras scroll): YouTube @LitusPiano + TikTok
   @litus_piano (https://www.tiktok.com/@litus_piano). TikTok también en footer.
 - v1.7.0 HERO ANIMADO: vídeo Veo 3.1 (Litus saludando) en boucle bajo el velo.
-- v1.8.0 HERO SECUENCIA de 2 clips Veo que se alternan con fundido, en bucle:
-  `assets/video/hero-drone.mp4` (plano dron cenital, 16:9) → `hero-greeting.mp4`
-  (saludo, 9:16) → repite. Dos `<video>` apilados (#heroVidA dron / #heroVidB
-  saludo), sin audio, muted/playsinline; JS `initHeroSequence` hace el cross-fade
-  (clase `.is-on`, ping-pong con timeupdate a FADE=0.85s). Cada capa con su
-  object-position (dron 42% / saludo 24%). Póster+`.hero-bg` = fotograma dron
-  (`assets/img/hero-litus.jpg`). Respeta prefers-reduced-motion (foto fija).
+- v1.8.0 (superado por v1.8.1) hero con 2 `<video>` apilados y cross-fade JS →
+  FALLABA EN iOS (Safari/WebKit bloquea 2 vídeos inline simultáneos + faltaba
+  autoplay nativo): en iPhone se quedaba en imagen fija.
+- v1.8.1 HERO iOS-SAFE: **un solo** `<video id="heroVid">` con `autoplay muted
+  loop playsinline` NATIVOS. Los dos clips Veo (dron cenital + saludo) van
+  UNIDOS con el fundido horneado en ffmpeg (xfade 0.8s), en DOS versiones ya
+  encuadradas: `hero-landscape.mp4` (16:9, escritorio: dron nativo + saludo
+  recortado a 16:9) y `hero-portrait.mp4` (9:16, móvil: dron recortado a 9:16 +
+  saludo nativo). JS `initHero` elige la versión por ancho (≤760px → portrait) y
+  da un play() de refuerzo. Póster+`.hero-bg` = `assets/img/hero-litus.jpg`
+  (fotograma dron). prefers-reduced-motion → foto fija. Regla iOS: NO usar 2
+  vídeos reproduciéndose a la vez; un solo elemento con autoplay nativo.
   Originales Veo en uploads (efímeros); regenerables en Flow (flow.google).

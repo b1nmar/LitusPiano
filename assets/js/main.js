@@ -472,36 +472,18 @@
     }
   }
 
-  /* ---------------- hero video sequence (drone -> greeting -> loop) ---------------- */
-  function initHeroSequence() {
-    var A = document.getElementById('heroVidA');
-    var B = document.getElementById('heroVidB');
-    if (!A || !B) return;
+  /* ---------------- hero video (drone->greeting loop, one element = iOS-safe) ---------------- */
+  function initHero() {
+    var v = document.getElementById('heroVid');
+    if (!v) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var FADE = 0.85; // seconds of crossfade before a clip ends
-
-    function tryPlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-
-    // start with the drone clip (already has .is-on in markup)
-    tryPlay(A);
-    arm(A, B);
-
-    function arm(cur, nxt) {
-      var handed = false;
-      cur.ontimeupdate = function () {
-        if (handed || !cur.duration) return;
-        if (cur.currentTime >= cur.duration - FADE) {
-          handed = true;
-          cur.ontimeupdate = null;
-          nxt.currentTime = 0;
-          tryPlay(nxt);
-          nxt.classList.add('is-on');
-          cur.classList.remove('is-on');
-          setTimeout(function () { try { cur.pause(); } catch (e) {} }, FADE * 1000 + 60);
-          arm(nxt, cur); // ping-pong forever
-        }
-      };
-    }
+    var portrait = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+    v.src = 'assets/video/' + (portrait ? 'hero-portrait.mp4' : 'hero-landscape.mp4');
+    v.load();
+    // belt-and-braces autoplay (iOS needs muted + playsinline + a play() nudge)
+    var kick = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    kick();
+    v.addEventListener('canplay', kick, { once: true });
   }
 
   /* ---------------- mobile follow prompt ---------------- */
@@ -549,7 +531,7 @@
     initArtistPhotos();
     initEmbers();
     initEuroMap();
-    initHeroSequence();
+    initHero();
     initFollow();
   }
 

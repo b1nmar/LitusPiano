@@ -129,12 +129,8 @@ p{margin:0}
 }
 .hero-media{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;pointer-events:none;
-  opacity:0;transition:opacity .9s var(--ease);
+  object-fit:cover;object-position:50% 42%;pointer-events:none;
 }
-.hero-media--drone{object-position:50% 42%}
-.hero-media--greet{object-position:50% 24%}
-.hero-media.is-on{opacity:1}
 @media(prefers-reduced-motion:reduce){
   .hero-media{display:none}
 }
