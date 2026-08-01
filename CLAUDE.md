@@ -117,10 +117,12 @@ la web de GitHub: procesarlas y hacer `git rm` del original en el mismo push.
 - v1.6.0 barra "Sígueme" SOLO móvil (≤760px, descartable con localStorage
   `cnp_follow`, aparece tras scroll): YouTube @LitusPiano + TikTok
   @litus_piano (https://www.tiktok.com/@litus_piano). TikTok también en footer.
-- v1.7.0 HERO ANIMADO: `assets/video/hero-litus.mp4` (Litus saludando al público,
-  generado con Google Veo 3.1 imagen→vídeo desde artist-portrait, procesado a
-  boomerang 16s sin audio = bucle sin salto). `<video>` autoplay/muted/loop/
-  playsinline bajo el velo; póster `assets/img/hero-litus.jpg`; respeta
-  prefers-reduced-motion (fallback a la foto fija, que también es .hero-bg).
-  El .mp4 original de Veo estaba en uploads (efímero); regenerable en Flow
-  (flow.google) con la suscripción Google AI Pro del usuario.
+- v1.7.0 HERO ANIMADO: vídeo Veo 3.1 (Litus saludando) en boucle bajo el velo.
+- v1.8.0 HERO SECUENCIA de 2 clips Veo que se alternan con fundido, en bucle:
+  `assets/video/hero-drone.mp4` (plano dron cenital, 16:9) → `hero-greeting.mp4`
+  (saludo, 9:16) → repite. Dos `<video>` apilados (#heroVidA dron / #heroVidB
+  saludo), sin audio, muted/playsinline; JS `initHeroSequence` hace el cross-fade
+  (clase `.is-on`, ping-pong con timeupdate a FADE=0.85s). Cada capa con su
+  object-position (dron 42% / saludo 24%). Póster+`.hero-bg` = fotograma dron
+  (`assets/img/hero-litus.jpg`). Respeta prefers-reduced-motion (foto fija).
+  Originales Veo en uploads (efímeros); regenerables en Flow (flow.google).
