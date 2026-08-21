@@ -35,7 +35,7 @@ jobs:
       # Se borran de la copia del runner (no del repo) los ficheros que no deben
       # servirse en candlenightpiano.com.
       - name: Exclude non-site files from the published artifact
-        run: rm -rf docs
+        run: rm -rf docs CLAUDE.md scripts package.json package-lock.json
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

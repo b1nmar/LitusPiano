@@ -17,6 +17,12 @@ con criterio propio.
 - **Hosting**: GitHub Pages, source **GitHub Actions**
   (`.github/workflows/deploy-pages.yml`). Cada push a `main` despliega en ~1 min.
   El entorno `github-pages` **solo acepta deploys desde `main`**.
+- **Qué se publica**: el workflow sube el repo entero SIN Jekyll salvo un paso
+  `rm -rf docs CLAUDE.md scripts package.json package-lock.json` que borra esos
+  ficheros de la copia del runner (no del repo). Todo lo demás SÍ se sirve en el
+  dominio: `index.html`, `assets/`, `README.md`, `CNAME` y los `IMG_*.jpeg`.
+  **Al añadir un fichero que no deba ser público, meterlo en esa lista.**
+  Ojo: el repo de GitHub es público, así que excluirlo del sitio no lo oculta.
 - **Dominio**: registrado por el usuario en **Cloudflare**. DNS ya configurado
   (4×A + 4×AAAA de GitHub Pages en el apex, CNAME www→b1nmar.github.io, todo
   "DNS only"/nube gris). Fichero `CNAME` en el repo. HTTPS emitido por GitHub.
@@ -62,8 +68,9 @@ cerrar la sesión**. En la raíz del repo quedan como fuente reprocesable:
 `IMG_0777.jpeg` (retrato piano), `IMG_0772.jpeg` (sala vacía con velas) y
 `IMG_5090.jpeg` (primer plano Litus) — sin personas ajenas, pueden servirse.
 **Los originales con público (IMG_0775/0776) se borraron del repo tras
-procesarlos**: el workflow despliega TODO el repo, y un original sin tratar
-quedaría público (pasó y se corrigió en v1.5.0; siguen en el historial git —
+procesarlos**: el workflow despliega el repo salvo la lista de exclusión (ver
+"Qué se publica"), y un original sin tratar quedaría público — y de todos modos
+el repo es público (pasó y se corrigió en v1.5.0; siguen en el historial git —
 purgarlo requeriría reescribir main). Si el usuario sube fotos de público por
 la web de GitHub: procesarlas y hacer `git rm` del original en el mismo push.
 
