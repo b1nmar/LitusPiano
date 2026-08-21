@@ -112,6 +112,31 @@ Fast ~20 cr, Quality ~100 cr. Así se hicieron los clips del hero (dron cenital
 y tarjeta OG con Nano Banana. Consejo dado: el audio de la web debe ser SU piano
 real, no música IA. Yo integro los .mp4 que él genere (bucle/póster/encuadre).
 
+## 💳 Cobros online y comercio agéntico
+
+Litus es **cliente consolidado de SumUp** (no abrir otra pasarela). SumUp sí
+ofrece Apple Pay online: enlaces de pago sin código (app SumUp Business, ~2,5 %,
+Apple/Google Pay incluidos, requiere perfil verificado), Hosted Checkout y
+Payment Widget embebible (estos dos exigen backend para crear el checkout con la
+API key en secreto → Cloudflare Worker, cuenta ya existente por el DNS). Apple
+Pay embebido necesita registrar dominio + fichero en
+`/.well-known/apple-developer-merchantid-domain-association`; el workflow sube el
+repo entero sin Jekyll, así que se serviría bien. SumUp intermedia con Apple → NO
+hace falta cuenta de Apple Developer ni certificados.
+
+Estimación dada: enlace de pago + botón en la web e i18n ×10 ≈ **2 h**; widget
+embebido ≈ 1 día; botón Apple Pay nativo propio ≈ 2 días.
+
+**Spec completo en [`docs/spec-comercio-agentico.md`](docs/spec-comercio-agentico.md)**
+(MPP / x402 / MCP para que un hotel lo contrate desde ChatGPT). Resumen: OpenAI
+retiró Instant Checkout en mar-2026 → el agente descubre, el pago vuelve a la web
+del comerciante. Plan en 4 capas; recomendado hacer solo capas 0 y 1 (JSON-LD +
+robots/llms.txt + JSON de precios y disponibilidad, ~medio día) y esperar a ver
+tráfico de GPTBot/ClaudeBot antes de invertir en el servidor MCP. x402/MPP: no
+todavía (SumUp no recibe USDC). **Nada implementado aún**; bloqueado por
+decisiones de negocio (tarifa de desplazamiento pública, fuente de verdad del
+calendario, importe de la señal, IVA).
+
 ## Desarrollo / verificación
 
 - Servir: `python3 -m http.server 8099` (a veces se cae; relanzar).
