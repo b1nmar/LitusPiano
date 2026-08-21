@@ -3,7 +3,9 @@ name: Deploy Candle Night Piano to GitHub Pages
 on:
   push:
     branches:
-      - claude/candle-night-piano-site-f9ux06
+      # SOLO main. El entorno github-pages rechaza cualquier otra rama, así que
+      # añadir aquí una rama de trabajo no despliega: solo cancela el run de
+      # main por el `concurrency` de abajo y deja la web sin actualizar.
       - main
   workflow_dispatch:
 

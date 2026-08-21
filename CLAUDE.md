@@ -16,7 +16,12 @@ con criterio propio.
 - **Web viva**: https://candlenightpiano.com (+ redirección desde www).
 - **Hosting**: GitHub Pages, source **GitHub Actions**
   (`.github/workflows/deploy-pages.yml`). Cada push a `main` despliega en ~1 min.
-  El entorno `github-pages` **solo acepta deploys desde `main`**.
+  El entorno `github-pages` **solo acepta deploys desde `main`**, así que el
+  workflow se dispara SOLO en `main`. ⚠️ **No empujar ninguna otra rama con este
+  workflow activo**: por el `concurrency: cancel-in-progress`, un push a otra
+  rama cancela el run de `main` y la web se queda sin actualizar (pasó tres
+  veces seguidas al sincronizar `claude/candle-night-piano-site-f9ux06`;
+  arreglado quitándola de los triggers).
 - **Qué se publica**: el workflow sube el repo entero SIN Jekyll salvo un paso
   `rm -rf docs CLAUDE.md scripts package.json package-lock.json` que borra esos
   ficheros de la copia del runner (no del repo). Todo lo demás SÍ se sirve en el
