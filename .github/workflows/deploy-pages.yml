@@ -31,6 +31,12 @@ jobs:
         with:
           enablement: true
 
+      # upload-pages-artifact ya excluye .git y .github, pero sube todo lo demás.
+      # Se borran de la copia del runner (no del repo) los ficheros que no deben
+      # servirse en candlenightpiano.com.
+      - name: Exclude non-site files from the published artifact
+        run: rm -rf docs
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

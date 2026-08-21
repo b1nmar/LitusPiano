@@ -13,11 +13,11 @@
 | **Cobra dinero por** | SumUp (cliente consolidado). No se abre otra pasarela. |
 | **Prerrequisito bloqueante** | Las decisiones de negocio de la sección 7 |
 
-⚠️ **Este fichero es público.** GitHub Pages publica el repositorio completo, así
-que es accesible en `candlenightpiano.com/docs/spec-comercio-agentico.md`. No
-incluir aquí email en claro (ver regla del proyecto), claves de API, tarifas
-internas ni datos de clientes. Si se quiere privado, hay que excluir `docs/` del
-paso `upload-pages-artifact` del workflow.
+⚠️ **`docs/` no se publica en la web.** El workflow borra este directorio antes
+de subir el artefacto, así que `candlenightpiano.com/docs/...` devuelve 404. Pero
+**el repositorio de GitHub es público**: cualquiera puede leer este fichero en
+github.com/b1nmar/LitusPiano. No incluir aquí email en claro (ver regla del
+proyecto), claves de API, tarifas internas ni datos de clientes.
 
 ---
 
